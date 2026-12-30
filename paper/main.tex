@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}\newcommand{\om}{\omega}\newcommand{\ka}{\kappa}\newcommand{\La}{\Lambda}
+\newcommand{\dd}{\,d}\newcommand{\cj}[1]{\overline{#1}}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Kext}{K_{\mathrm{ext}}}\newcommand{\Qe}{Q_{\mathrm e}}\newcommand{\UU}{\mathsf U}\newcommand{\DD}{\mathsf D}
+\newcommand{\nU}{n^{(u)}}\newcommand{\ev}[1]{\langle #1\rangle}\newcommand{\half}{\tfrac12}\newcommand{\Pabs}{P_{\mathrm{abs}}}\newcommand{\Pem}{P_{\mathrm{em}}}
+\emergencystretch=2em
+\title{\vspace{-12mm}Inner horizons of nearly extremal\\ Reissner--Nordstr\"om--de Sitter black holes:\\ classically regular, quantum mechanically singular}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 30 December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take a Reissner--Nordstr\"om--de Sitter black hole whose charge $Q$ is close to the largest possible value $\Qe$, and a free scalar field of mass $\mu>0$ on it. We put two statements about the same field on the same hole next to each other. Classically, every solution with smooth data is continuously differentiable up to the inner horizon; by an earlier preprint of ours, linearised gravitational and electromagnetic waves are regular there as well. Quantum mechanically, in every state that is Hadamard up to the event and the cosmological horizon, the renormalised stress tensor behaves like $C/V^2$ with $C>0$, where the coordinate $V$ vanishes on the inner horizon; this we had shown before. Here we show that two such states differ only by a bounded function, and we compute the strength: $C=K/\kappa_-^2$, where $K$ is the net power that enters through the event horizon, divided by the area $4\pi r_-^2$ of the inner horizon, up to an error of third order in $r_+-r_-$, uniformly for bounded masses. As $|Q|\to\Qe$, $K$ tends to the power per area that the cold hole absorbs from the radiation of the cosmological horizon, and $C$ grows like $1/(\Qe^2-Q^2)$. No continuous metric with locally square integrable Christoffel symbols has a source of this strength. The background is fixed. Back-reaction is not computed; the absorbed power heats the hole, which limits the order of the limits. The proofs are by hand and use published results on decay.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{Two statements about one field}
+A Reissner--Nordstr\"om--de Sitter (RNdS) black hole has mass $M>0$, charge $Q\neq0$ and cosmological constant $\La>0$. Its metric is
+\begin{equation}\label{metric}
+g=-f\dd t^2+f^{-1}dr^2+r^2g_{S^2},\qquad f(r)=1-\frac{2M}r+\frac{Q^2}{r^2}-\frac{\La r^2}3 ,
+\end{equation}
+with three horizons $r_-<r_+<r_c$ (inner or Cauchy, event, cosmological) and surface gravities $\ka_j=\half|f'(r_j)|$. For fixed $M$ and $\La$ with $0<\La M^2<2/9$ there is a largest charge $\Qe=\Qe(M,\La)>0$, at which $r_-=r_+=:r_0<r_c$; the surface gravities $\ka_\pm$ tend to zero for $|Q|\to\Qe$, while $\ka_c$ does not. We call holes with $|Q|<\Qe$ close to $\Qe$ nearly extremal. Let $v$ be the ingoing Eddington--Finkelstein coordinate and $V=-e^{-\ka_-v}$; this is an affine coordinate that vanishes on the part of the Cauchy horizon that is reached for $v\to\infty$. Beyond this horizon the past no longer determines the future.
+
+We consider a free scalar field, $(\Box_g-\mu^2)\Phi=0$, with the stress tensor $T_{ab}=\partial_a\Phi\partial_b\Phi-\half g_{ab}(\partial^c\Phi\partial_c\Phi+\mu^2\Phi^2)$, so that $T_{VV}=(\partial_V\Phi)^2$. A state of the quantum field is called \emph{Hadamard} here if it is Hadamard on the union of the exterior, the interior $r_-<r<r_+$ and the region beyond the cosmological horizon, across the horizons $r_+$ and $r_c$; nothing is assumed at $r_-$. Units: $\hbar=c=G=1$.
+
+\begin{theorem}[the pair]\label{thm:pair}
+Let $0<\La M^2<2/9$ and $\mu>0$. There is $Q_1<\Qe$ such that the following holds for $Q_1<|Q|<\Qe$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[\textup{(a)}] \emph{The classical field.} Every solution $\Phi$ with smooth data on a spacelike surface that crosses the future event horizon and the future cosmological horizon extends as a $C^1$ function to the part of the Cauchy horizon that bounds its domain of dependence, bifurcation sphere excluded. So its stress tensor extends continuously.
+\item[\textup{(b)}] \emph{The quantum field.} There is a number $C>0$ such that in every Hadamard state
+\[\ev{T_{VV}}=\frac{C+o(1)}{V^2}\qquad(V\to0^-),\]
+locally uniformly along the horizon. $C$ does not depend on the state. The functions $\ev{T_{VV}}$ of two Hadamard states differ by a function that stays bounded at the Cauchy horizon.
+\item[\textup{(c)}] \emph{The strength.} As $|Q|\to\Qe$,
+\begin{equation}\label{strength}
+(\Qe^2-Q^2)\,C\ \longrightarrow\ \frac{r_0^4\,\Kext}{1-2\La r_0^2}>0,\qquad
+\Kext=\frac1{4\pi r_0^2}\sum_{l\ge0}(2l+1)\int_0^\infty\frac{d\om}{2\pi}\,\frac{\om\,\tau_l^{\mathrm{ext}}(\om)}{e^{2\pi\om/\ka_c}-1}.
+\end{equation}
+Here $\tau_l^{\mathrm{ext}}$ is the transmission probability from the cosmological horizon to the event horizon of the extremal hole. So $\Kext$ is the power of the thermal radiation of the cosmological horizon that the extremal hole absorbs, divided by its area.
+\end{enumerate}
+\end{theorem}
+$Q_1$ depends on $M$, $\La$ and $\mu$ and is not explicit. Parts (a) and (b) use published results on the decay of waves outside the hole, listed in Section~\ref{sec:quoted}. For masses that are not small the source states them in a remark and not as a theorem, see (Q3) there. Part (b) without its last sentence, the positivity of $C$ near extremality included, is in our earlier paper \cite[Theorems~2, 5]{QCH}.
+
+\emph{Gravitational and electromagnetic waves.} For the same holes, after an increase of $Q_1$, every solution of the linearised Einstein--Maxwell equations with smooth data, minus a linearised Kerr--Newman--de Sitter solution and in a suitable gauge, is $C^2$ up to the Cauchy horizon at late times \cite[Theorem~6]{NEG}. So at the linear level small smooth classical perturbations, of the geometry and of the field $\Phi$, leave the inner horizon regular, while the vacuum fluctuations of $\Phi$ do not. Both halves are statements on a fixed background.
+
+\subsection{The strength of the singularity}
+The number $C=K/\ka_-^2$ is given by a sum over angular momenta $l$ and an integral over frequencies $\om$ found by Hollands, Wald and Zahn \cite{HWZ}, see \eqref{K} below. This number makes sense for every mass term $m=\mu^2\ge0$. Let $\eps=r_+-r_-$, $N_j(\om)=(e^{2\pi\om/\ka_j}-1)^{-1}$, and let $\tau_l(\om)$ be the transmission probability of the exterior. The \emph{net power} that enters through the event horizon is
+\begin{equation}\label{net}
+P=\sum_{l\ge0}(2l+1)\int_0^\infty\frac{d\om}{2\pi}\,\om\,\tau_l(\om)\bigl[N_c(\om)-N_+(\om)\bigr]=\Pabs-\Pem ,
+\end{equation}
+the power $\Pabs$ absorbed from the radiation of the cosmological horizon minus the Hawking radiation $\Pem$ of the hole.
+
+\begin{theorem}[flux balance]\label{thm:balance}
+Let $m_1>0$ and let $\mathcal K$ be a compact subset of $\{(r_0,r_c):0<r_0<r_c\}$. There are $\eps_0>0$ and $C_0$ such that for all holes with $(r_+,r_c)\in\mathcal K$, $\eps\le\eps_0$ and all $0\le m\le m_1$
+\begin{equation}\label{balance}
+\Bigl|\,K-\frac{P}{4\pi r_-^2}\,\Bigr|\le C_0\,\eps^3 .
+\end{equation}
+The mode sum for $\ev{T_{uu}}$ at the Cauchy horizon, see \eqref{Tuu}, is at most $C_0\eps^3$.
+\end{theorem}
+In words: near maximal charge what enters through the event horizon arrives at the Cauchy horizon, and nothing else does. The bound contains no logarithm and is uniform down to $m=0$. For this the \emph{net} power is needed.
+
+\begin{corollary}\label{cor:limit}
+Let $0<\La M^2<2/9$. As $|Q|\to\Qe$, $K\to\Kext$ uniformly for $0\le m\le m_1$, and \eqref{strength} holds for $C=K/\ka_-^2$ with every $m\ge0$.
+\end{corollary}
+\begin{corollary}[massless field]\label{cor:massless}
+Let $m=0$. Under the hypotheses of Theorem~\ref{thm:balance}
+\[K=\frac{\Pabs}{4\pi r_-^2}-\frac{\ka_+^2}{192\pi^2r_-^2}\,\frac{4r_+^2r_c^2}{(r_+^2+r_c^2)^2}+O\bigl(\eps^3\ln(1/\eps)\bigr).\]
+\end{corollary}
+So for $m=0$ the absorbed power alone has an error of order $\eps^2$, due to the Hawking radiation of the spherical wave. For $m=0$ these are statements on the \emph{number} $K$, not on a stress tensor, see Section~\ref{sec:not}.
+
+\subsection{What follows}\label{sec:follows}
+\emph{(i) The singularity is too strong for a weak solution.} Christodoulou \cite{Chr} asks whether the Einstein equations can be continued with a continuous metric whose Christoffel symbols are locally square integrable. Lemma~\ref{lem:source} shows: no such metric, with a locally square integrable electromagnetic field, satisfies the Einstein--Maxwell equations with an additional source $S$ for which $S_{VV}\ge c\,V^{-2}$, $c>0$. The same is true for the equations linearised at the hole. So the change of the geometry of first order in $\hbar$ that $\ev{T_{ab}}$ would cause is not in this class, in any gauge and for any Hadamard state. By \cite[Theorem~6]{NEG} every source-free first-order change with smooth data is $C^2$ at late times, up to gauge and a change of the parameters.
+
+\emph{(ii) One lemma gives (a) and the last sentence of (b).} Waves that decay outside the hole faster than $e^{-\ka_-t}$ are $C^1$ at the Cauchy horizon (Lemma~\ref{lem:transport}). Applied to the solutions themselves this is (a). Applied to the difference of the two-point functions of two states, which is a sum of products of classical solutions, it is the last sentence of (b). So near maximal charge the choice of the state, like the classical data, changes the stress tensor by a bounded amount. In a coherent state built on a classical solution the additional term is exactly the classical stress tensor. The term $C/V^2$ comes from the vacuum fluctuations alone.
+
+\emph{(iii) The energy along a free fall.} If a geodesic crosses the Cauchy horizon transversally and $\sigma$ is the proper time left, then $V=V'\sigma+\dots$, and the part $T_{VV}(u^V)^2$ of the energy density is $C\sigma^{-2}(1+o(1))$. $C$ is the same number for all such observers and does not change if $V$ is replaced by another regular coordinate that vanishes on the horizon. In the coordinate $v$ the flux stays finite, $\ev{T_{vv}}\to K$, also for $|Q|\to\Qe$. The factor $1/\ka_-^2$ in $C$ is kinematical: $dv/d\sigma=-1/(\ka_-\sigma)$ up to a factor $1+o(1)$.
+
+\subsection{What does not follow}\label{sec:not}
+\emph{No back-reaction is computed.} The field is a test field. We do not know which geometry replaces the inner horizon, and we do not claim that the breakdown of predictability at Cauchy horizons is repaired by quantum effects. We only say: the smooth classical continuation is not compatible with the source $\ev{T_{ab}}$ at first order.
+
+\emph{Order of limits.} The absorbed power heats the hole and leads it away from extremality. Section~\ref{sec:order} gives the estimate: the fixed background is a reasonable approximation for many times $1/\ka_-$ only if $\ka_-^3r_0\gg8\pi\hbar G(1-2\La r_0^2)\Kext$. So $\hbar\to0$ comes before $|Q|\to\Qe$. One may not let $|Q|\to\Qe$ at fixed $\hbar$, and for a fixed hole the statement for $V\to0$ is one of leading order in $\hbar$, not about the final state of the hole.
+
+\emph{Other fields.} Real photons and gravitons are not treated. One expects a mode formula of the same kind for the quantised electromagnetic field; for gravitons there is not even a local gauge-invariant stress tensor. Here they enter only by analogy.
+
+\emph{The massless field.} The Unruh state of the undifferentiated massless field does not exist \cite[Remark~14]{QCH}. For $m=0$ we have no proof that $\ev{T_{VV}}$ behaves like $K/(\ka_-V)^2$; this is open here. Classically, let $m=0$ and $0<\delta<\half$. If $|Q|$ is close enough to $\Qe$, depending on $\delta$, then $\Phi$ is a constant plus a function in $H^s$ for all $s<\frac32-\delta$ \cite[Corollary~4]{NEC}, and $T_{VV}=O(|V|^{-2\delta})$ by Lemma~\ref{lem:transport}. One does not expect $C^1$, because the decay rate is slightly smaller than $\ka_-$ \cite[Theorem~5]{NEC}.
+
+\emph{Curvature coupling.} The mass term may contain a coupling to the curvature, $m=\mu^2+4\xi\La$, but the stress tensor is the minimal one. The improved stress tensor has an additional term $-\xi\nabla_V\nabla_V\ev{\Phi^2}$, which we do not control.
+
+\emph{Nonlinear classical gravity.} D'Ambrosio's preprint \cite{DA} (26 December 2026, not peer reviewed) constructs a nonempty open set of smooth data for the full Einstein--Maxwell equations with $\La>0$ whose solutions extend as $C^k$ solutions beyond the Cauchy horizon. The holes there satisfy $r_+-r_-=\delta e\,r_+$ and $r_c-r_+=e\,r_+$ with small $\delta$ and then small $e$, so $\La M^2$ is close to $2/9$. We do not use this result, and we have nothing on quantum fields on the perturbed holes. At the unperturbed holes of this corner with $\delta\le0.2$ and small $e$ one has $K>0$ for $m=0$ by the explicit bound \cite[Theorem~7(c)]{QCH}, and so, as $K$ is continuous in $m$, also for small $m>0$.
+
+\subsection{What was public before, and what is added}\label{sec:added}
+\emph{By others.} The question, the state-independence and the formula for $C$ are due to Hollands, Wald and Zahn \cite{HWZ}. The formula we use is \cite[(14a), (14b)]{HKZ}, by Hollands, Klein and Zahn, who corrected the factor in \cite[(122), (127)]{HWZ} and computed $C$ for many holes, with both signs; they restricted the computations mostly to holes that are not close to extremality. Hintz and Klein \cite{HK} proved the state-independence for every positive spectral gap: the difference of two states is $O(|V|^{-2+\beta'})$ for some $\beta'$ with $0<\beta'<\min(\beta,1)$, $\beta=\alpha/\ka_-$, where $\alpha$ is the spectral gap. That this difference is about as regular as a classical stress tensor is a remark of \cite{HWZ} (after their Proposition~5.1). The classical question was opened by Cardoso, Costa, Destounis, Hintz and Jansen \cite{CCDHJ}, who found numerically that near extremality $\beta>\half$ and $\beta\to1$ for the massless field, and by Dias, Reall and Santos \cite{DRS}, who found that gravitational and electromagnetic waves can be as regular as one wishes. For the rotating case see Klein, Soltani, Casals and Hollands \cite{KSCH}, Zilberman, Casals, Ori and Ottewill \cite{ZCOO}, and our preprint \cite{KDS}, which contains the sign close to $r_-=r_+$.
+
+\emph{For $\La=0$.} Zilberman, Levi and Ori \cite{ZLO} computed the fluxes at the inner horizon of a Reissner--Nordstr\"om hole. Zilberman and Ori \cite{ZO} found near extremality that $\ev{T_{vv}}$ at the inner horizon agrees to leading order with the flux at the event horizon. Theorem~\ref{thm:balance} is this statement, with proof, error bound and thermal radiation from outside, for $\La>0$. For $\La=0$ and the massless field the flux near extremality is negative, because the hole radiates into empty space; for $\La>0$ it is positive, because the hole is colder than its surroundings. Alberti and Zahn \cite{AZ} treat the charged field near extremality; Casals, Pisani and Taylor \cite{CPT} the massive field for $\La=0$, for which they find a positive flux near extremality at $\mu M=0.1$; McMaken and Hamilton \cite{MH} and Ravuri and McMaken \cite{RM} the effective temperature seen by observers inside, the latter with $\La>0$ including the cold limit.
+
+\emph{Easson.} In the paper \cite{Ea1} Easson studies a two-dimensional model (Polyakov action, stationary charged holes, with or without $\La$) and finds the flux $t_v-N\ka_-^2/48\pi$ at the inner horizon, so the coefficient $t_v/\ka_-^2-N/48\pi$ of $V^{-2}$, where $t_v$ is a parameter of the state and $N$ the number of fields. The mechanism, a finite flux in $v$ and the blueshift, is the same as here and in \cite{HWZ}, whose Section~3 has $(\ka_c^2-\ka_-^2)/48\pi$. That paper also inserts the coefficient into the contracted Einstein equation, giving curvature like the inverse square of the affine distance, and stresses that the test-field approximation fails there; it says that the extremal limit does not commute with the limit to the horizon and needs a separate analysis. The coefficient in four dimensions depends on scattering, which the model does not contain; this is what Theorem~\ref{thm:balance} computes near extremality. In \cite[Section~VI.B]{Ea2} Easson finds in the same model that the flux drives a cold hole away from extremality in the mass direction, which is our reason for the order of limits, and that charged particles discharge it; the latter has no counterpart for our neutral field.
+
+\emph{By us.} Public before: $\liminf K\ge\Kext>0$, hence $C>0$ near maximal charge, and Theorem~\ref{thm:pair}(b) without its last sentence \cite[Theorems~2, 5]{QCH}; the gap of the scalar field \cite{NEC}; the coupled gravitational and electromagnetic modes \cite{NEG}. Added here: the same massive field on both sides; $C^1$ in (a) and boundedness in (b), two short steps from \cite[Proposition~III.3, Lemma~IV.2]{HK} once the gap of the massive field is known; the equality $K\to\Kext$ in place of an inequality; the flux balance \eqref{balance} with an error of third order, uniform down to $m=0$; Corollary~\ref{cor:massless}; Lemma~\ref{lem:source}; the discussion of the order of limits. The mechanism was known. This paper makes it quantitative near maximal charge and puts the classical and the quantum statement side by side.
+
+\section{Setting and quoted results}\label{sec:setting}
+\subsection{Notation}
+$f=\frac{\La}{3r^2}(r-r_o)(r-r_-)(r-r_+)(r_c-r)$ with $r_o=-(r_-+r_++r_c)$. Put $F=r^2f$, $L=l(l+1)$, $ds=dr/f$. With $\Phi=Y\,e^{-i\om t}u/r$ and $\chi=u/r$ the wave equation is
+\begin{equation}\label{ode}
+u_{ss}+(\om^2-\mathcal V)u=0,\quad \mathcal V=fW,\quad W=\frac L{r^2}+\frac{f'}r+m;\qquad F(F\chi')'=\bigl(F(L+mr^2)-\om^2r^4\bigr)\chi ,
+\end{equation}
+where $'=d/dr$. In the exterior $s\to-\infty$ at $r_+$ and $s\to\infty$ at $r_c$; in the interior $s\to-\infty$ at $r_+$ and $s\to\infty$ at $r_-$. Let $u_j^\pm$ be the solution equal to $e^{\pm i\om s}$ at the horizon $j$. In the exterior and in the interior
+\begin{equation}\label{scat}
+\psi:=u_+^++Ru_+^-=Tu_c^+,\qquad u_+^-=T_2u_-^-+R_2u_-^+ .
+\end{equation}
+$\im(\cj uu_s)$ is constant. So $\tau:=|T|^2=1-|R|^2$ and $A:=|T_2|^2=1+B$, $B:=|R_2|^2$. Put $x=\pi\om/\ka_-$, $y=\pi\om/\ka_+$. The sum of \cite[(14a), (14b)]{HKZ} is
+\begin{gather}
+K=\frac1{16\pi^2r_-^2}\sum_{l\ge0}(2l+1)\int_0^\infty\om\,n_l(\om)\dd\om ,\label{K}\\
+n_l=\tau A\coth(\pi\om/\ka_c)+(|R|^2A+B)\coth y+2\re(RT_2R_2)/\sinh y-\coth x .\label{n}
+\end{gather}
+From $A-B=1$ one gets $n_l=2\tau(N_c-N_+)+\nU_l$, where
+\begin{equation}\label{Tuu}
+\nU_l=\tau B\coth\frac{\pi\om}{\ka_c}+(|R|^2B+A)\coth y+\frac{2\re(RT_2R_2)}{\sinh y}-\coth x
+\end{equation}
+is the corresponding expression for $T_{uu}$ \cite[Remark~10]{QCH}; this is conservation of energy. So \eqref{balance} says that $\sum(2l+1)\int_0^\infty\om\,\nU_l\dd\om=O(\eps^3)$.
+
+\subsection{Results that we quote}\label{sec:quoted}
+\textbf{(Q1)} \emph{The identity} \cite[Theorem~1]{QCH}. For $\om>0$, $m\in\R$,
+\begin{equation}\label{id}
+n_l=\tau_l\bigl[A_l\coth(\pi\om/\ka_c)-1-N_+-N_-\bigr]+J_l,\qquad J_l=\frac{J^{\UU}-J^{\DD}}{4\sinh x\sinh y}.
+\end{equation}
+Here $J^{\UU}$, $J^{\DD}$ are the numbers $\om^{-1}\im(\cj\chi F\chi')$ at a real point $r<r_-$ for the solution $\chi=\psi/r$ of \eqref{ode}, continued from $r>r_+$ through the upper $(\UU)$ or lower $(\DD)$ half of the complex $r$-plane. The proof is short, and we repeat it. Continuation through $\UU$ multiplies $e^{i\om s}$ by $e^{-y/2}$ at $r_+$ and by $e^{x/2}$ at $r_-$, and $e^{-i\om s}$ by the inverse numbers; for $\DD$ the factors are inverted. Let $q^2=1/(2\sinh y)$. In the interior the two continuations are, up to the factor $q$,
+\[q\psi^{\UU}=(1+N_+)^{1/2}\bigl[e^{-y}u_+^++Ru_+^-\bigr],\qquad q\psi^{\DD}=(1+N_+)^{1/2}\bigl[u_+^++e^{-y}Ru_+^-\bigr].\]
+Write them as $a_1u_-^-+b_1u_-^+$ and $a_2u_-^-+b_2u_-^+$. As $u_+^+=\cj{T_2}u_-^++\cj{R_2}u_-^-$, expansion gives $|a_1|^2+|a_2|^2=(|R|^2A+B)\coth y+2\re(RT_2R_2)/\sinh y$. The constant flux in the interior gives $|b_1|^2-|a_1|^2=-1+(1+N_+)\tau$ and $|b_2|^2-|a_2|^2=1+N_+\tau$, and beyond $r_-$ one has $q^2J^{\UU}=|b_1|^2e^x-|a_1|^2e^{-x}$, $q^2J^{\DD}=|b_2|^2e^{-x}-|a_2|^2e^x$. Elimination of $b_1$ and $b_2$ gives $|a_1|^2+|a_2|^2=\coth x-\tau(1+N_++N_-)+J_l$, and \eqref{n} becomes \eqref{id}.
+
+\textbf{(Q2)} \emph{From modes to the stress tensor} \cite[Theorem~5]{QCH}: for $m>0$, $(\ka_-V)^2\ev{T_{VV}}\to K$ in the Unruh state.
+
+\textbf{(Q3)} \emph{Decay.} Let $m>0$ and let $\alpha$ be the spectral gap, the infimum of $-\im\om$ over all quasinormal modes. There is $\gamma_0>0$, half the Lyapunov exponent of the light rays that circle the hole, such that for every $\alpha'<\min(\alpha,\gamma_0)$ and $r_-<r_\#<r_+$ the forward solutions $\psi=E^+b$ of the wave equation with sources $b$ in a fixed compact set satisfy $|\partial^\beta\psi|\le C\|b\|_{C^{k'}}e^{-\alpha't_*}$ for $r_\#\le r\le r_c$, with $k'$ depending on $\beta$. Here $t_*$ is a time function that is regular across the future horizons. For the massless field, up to a constant, and for small masses this is the expansion of Hintz and Vasy \cite[Proposition~2.17, Theorem~2.24]{HV}. According to the proof there, the only change that a small mass makes is that the mode at $0$ moves to $\im\om<0$. For every $m>0$ there is no mode with $\im\om\ge0$, by an energy identity \cite[Section~8]{QCH}. That the bounds then hold for the Klein--Gordon equation on every subextremal RNdS hole, and that a full resonance expansion can be obtained, is stated by Hintz and Klein in a remark at the end of \cite[Section~III]{HK}, not as a theorem. We quote this and do not prove it.
+
+\textbf{(Q4)} \emph{The gap.} For fixed $m>0$ and $|Q|\to\Qe$
+\begin{equation}\label{gap}
+\liminf\frac{\alpha}{\ka_-}\ \ge\ \lambda_0(m)=\half\bigl(1+\sqrt{1+4m\ell^2}\,\bigr)>1,\qquad \ell^2=\frac{r_0^2}{1-2\La r_0^2},
+\end{equation}
+and $\gamma_0$ is bounded below. Indeed, by \cite[Theorem~1]{NEC} modes with $-\im\om\le C\ka_-$ satisfy $|\om|\le N\ka_-$, for all $l$ and uniformly in the hole, and by \cite[Proposition~11(a), (b)]{NEC}, whose basis is the work of Hintz \cite{Hi25}, the limit points of $\om/\ka_-$ for such modes are among the numbers $-i(\lambda_l+n)$, $n\ge0$, with $\lambda_l=\half(1+\sqrt{1+4(l(l+1)\ell^2/r_0^2+m\ell^2)})\ge\lambda_0$. The radius $\ell$ is that of the $AdS_2$ factor of the geometry near the horizon.
+
+\textbf{(Q5)} \emph{Two states} \cite[Lemma~IV.2]{HK}. The difference $\Delta$ of the two-point functions of two Hadamard states is $\sum_ic_i\psi_i(x)\psi_i(x')$, $c_i=\pm1$, for $x,x'$ in a neighbourhood of a point of the Cauchy horizon, where $\psi_i=E^+b_i$ with sources in one compact set and $\sum_i\|b_i\|_{C^k}^2<\infty$ for every $k$.
+
+\section{One lemma for both halves}\label{sec:lemma}
+In the interior $f<0$. Put $u=t-s$, $v=t+s$; near the Cauchy horizon $v\to\infty$ and $|f|\le Ce^{-2\ka_-s}=Ce^{-\ka_-(v-u)}$.
+
+\begin{lemma}\label{lem:transport}
+Let $m\ge0$, $r_-<r_\#<r_+$, $\alpha'>0$, $\alpha'\ne\ka_-$, and let $\Phi$ be a solution near $\{r_-<r\le r_\#\}$ all of whose derivatives are $O(e^{-\alpha't})$ on $r=r_\#$, $t\to\infty$. Then for $u$ in a compact set and for every product $\mathcal A$ of $\partial_t$ and rotations
+\begin{equation}\label{transport}
+|\mathcal A\Phi|\le C,\qquad|\mathcal A\,\partial_V\Phi|\le C\,|V|^{\min(\alpha''/\ka_-,1)-1}\qquad(V\to0^-)
+\end{equation}
+for every $\alpha''<\alpha'$, where $C$ is a multiple of a finite number of the constants in the hypothesis. If $\alpha'>\ka_-$, then $\Phi$ extends as a $C^1$ function to the Cauchy horizon.
+\end{lemma}
+This is a version of \cite[Proposition~III.3]{HK}, whose estimate (19) contains the bounds \eqref{transport}, for $\alpha'>\ka_-$ too. We give a short proof, which also shows that $\partial_V\Phi$ has a limit if $\alpha'>\ka_-$.
+\begin{proof}
+Let $\phi=r\Phi$, $\mathcal P=-r^{-2}\Delta_{S^2}+f'/r+m$. The wave equation is $\phi_{ss}=\phi_{tt}-|f|\mathcal P\phi$, that is,
+\begin{equation}\label{uv}
+4\,\partial_u\partial_v\phi=|f|\,\mathcal P\phi ,
+\end{equation}
+and $\mathcal A$ commutes with it. Causal curves in the interior satisfy $|dt|\le|ds|$, so in $\{u\ge u_1\}$ the solution depends only on the data on $r=r_\#$, $s=s_\#$, with $t\ge u_1+s_\#$; we cut the data off for smaller $t$. Let $\alpha''<\alpha'$, $\alpha''>\ka_-$ if $\alpha'>\ka_-$. The energy
+\[E(s)=\half\int e^{2\alpha''t}\bigl[\phi_s^2+\phi_t^2+|f|\bigl(r^{-2}|\nabla_{S^2}\phi|^2+\phi^2\bigr)\bigr]\dd t\dd\Omega\]
+is finite at $s_\#$. In $E_s$ the main terms combine to $\int e^{2\alpha''t}\partial_t(\phi_s\phi_t)=-2\alpha''\int e^{2\alpha''t}\phi_s\phi_t\le2\alpha''E$; near $r_-$ the function $|f|$ decreases in $s$, and the remaining terms are at most $C|f|^{1/2}E$. As $\int|f|^{1/2}ds<\infty$, $E(s)\le Ce^{2\alpha''s}$. Integrating $\phi_s$, also $\|e^{\alpha''t}\phi\|_{L^2}\le Ce^{\alpha''s}$. The same holds for all $\mathcal A\phi$, and Sobolev's inequality on $[t-1,t+1]\times S^2$ gives
+\begin{equation}\label{Apsi}
+|\mathcal A\phi|+|\mathcal A\phi_s|\le C\,e^{-\alpha''u}.
+\end{equation}
+Now fix $v$ and integrate \eqref{uv} from $s=s_\#$, where $u=v-2s_\#$ and $|\mathcal A\partial_v\phi|\le Ce^{-\alpha''v}$, down to $u$:
+\begin{equation}\label{down}
+|\mathcal A\partial_v\phi|(u,v)\le Ce^{-\alpha''v}+C\int_u^{v-2s_\#}e^{-\ka_-(v-u')}e^{-\alpha''u'}du'\le C\,e^{-\min(\alpha'',\ka_-)v}.
+\end{equation}
+Since $\partial_V=(\ka_-|V|)^{-1}\partial_v$ and $r$ is a smooth function of $UV$ near the horizon, where $U=-e^{\ka_-u}$ up to sign, this is \eqref{transport}. Let $\alpha''>\ka_-$. Then $\partial_v\phi$ is integrable in $v$, so $\mathcal A\phi$ converges, locally uniformly, for $v\to\infty$. In $e^{\ka_-v}\partial_v\phi(u,v)=O(e^{(\ka_--\alpha'')v})-\frac14\int_u^{v-2s_\#}e^{\ka_-v}|f|\mathcal P\phi\dd u'$ the integrand is at most $Ce^{(\ka_--\alpha'')u'}$ and converges pointwise, so $\partial_V\phi$ converges locally uniformly. Finally $\partial_v\partial_u\phi=\frac14|f|\mathcal P\phi$ is integrable in $v$, so $\partial_u\phi$ converges too. Rotations are among the $\mathcal A$. So all first derivatives extend continuously.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair} \textup{(a)} and \textup{(b)}]
+Choose $Q_1$ with $\min(\alpha,\gamma_0)>\ka_-$ for $Q_1<|Q|<\Qe$; this is possible by (Q4), because $\ka_-\to0$ while $\gamma_0$ is bounded below. (a) Let $\eta(t_*)$ be a cut-off that is $0$ near the initial surface and $1$ later. Then $\eta\Phi=E^+b$ with $b=[\Box,\eta]\Phi$, whose support in the past of a given point is compact. By (Q3) with $\ka_-<\alpha'<\min(\alpha,\gamma_0)$, and with $r_\#$ below all values of $r$ on the support of $b$, the hypothesis of Lemma~\ref{lem:transport} holds. As $t$ may be translated, every point of the Cauchy horizon outside the bifurcation sphere that the domain of dependence reaches is covered. (b) By (Q5), $\ev{T_{VV}}_1-\ev{T_{VV}}_2=\sum_ic_i(\partial_V\psi_i)^2$; no renormalisation is needed for a difference. By (Q3) and Lemma~\ref{lem:transport} this is at most $C\sum_i\|b_i\|^2_{C^k}<\infty$ near a given point of the Cauchy horizon. With (Q2) for the Unruh state, which is Hadamard \cite[Theorem~4.6]{HWZ}, this proves (b) with $C=K/\ka_-^2$, except for $K>0$. This is \cite[Theorem~2]{QCH}, and it also follows from Corollary~\ref{cor:limit}, after an increase of $Q_1$.
+\end{proof}
+Part (c) is Corollary~\ref{cor:limit}. It remains to prove Theorem~\ref{thm:balance} and the corollaries.
+
+\section{The flux balance: proof of Theorem~\ref{thm:balance}}\label{sec:balance}
+Constants $C,c>0$ may change; they depend only on $\mathcal K$ and $m_1$ (and on $l_0$ below). $\eps$ is small. $\ka_\pm/\eps$ is bounded above and below. Put $X=r-r_+$ and $r_2=r_++R_0$ with a small fixed $R_0$. On $(r_+,r_2]$
+\begin{equation}\label{near}
+\begin{gathered}
+cX(X+\eps)\le f\le CX(X+\eps),\qquad c(X+\eps)\le f'\le C(X+\eps),\\
+c(L+m+X+\eps)\le W\le C(L+m+X+\eps),
+\end{gathered}
+\end{equation}
+and $\partial_s\ln\mathcal V=f'+fW'/W\ge c(X+\eps)$, so $\mathcal V$ increases there: for $l\ge1$ because $f|W'|\le CXW(X+\eps)$, for $l=0$ because $W'=f''/r-f'/r^2>0$. By \eqref{id},
+\begin{equation}\label{three}
+\nU_l=n_l-2\tau_l(N_c-N_+)=\tau_lB_l\coth(\pi\om/\ka_c)-\tau_l(N_--N_+)+J_l .
+\end{equation}
+We show that the three terms, multiplied by $(2l+1)\om$, integrated and summed, are $O(\eps^3)$.
+
+\subsection{The interior}
+\begin{lemma}\label{lem:int}
+Let $0\le m\le m_1$ and $L'=1+L+m$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[\textup{(i)}] For $l\ge1$ and all $\om>0$: $B\le CL'\eps^2/\om^2$.
+\item[\textup{(ii)}] There is $C_1$ with $B\le e^{-2\om/\ka_+}$ for all $l\ge0$ and $\om\ge C_1\ka_+\sqrt{L'}$.
+\item[\textup{(iii)}] For $l=0$: $B\le C(\eps^2+\om^2+m^2\eps^2/\om^2)$ if $\om\le\eps$, $B\le C\eps^2(\eps+m)^2/\om^2$ if $\om\ge\eps$, and $B\le C(\eps+m)^2(\ka_+/\om)^2e^{-4\om/\ka_+}$ if $\om\ge\ka_+$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For small $\eps$ we have $W\ge c$ on $[r_-,r_+]$. $|\mathcal V|=(r-r_-)(r_+-r)h$ with $h>0$ and $(\ln h)'$, $(\ln h)''$ bounded. So $\partial_r\ln|\mathcal V|$ decreases strictly, and $|\mathcal V|$ has one critical point, a maximum, of size at most $CL'\eps^2$. For $u=u_+^-$ the function $|u_s|^2+(\om^2+|\mathcal V|)|u|^2$ has the derivative $|\mathcal V|_s|u|^2$; it grows at most by the factor $1+CL'\eps^2/\om^2$ while $|\mathcal V|$ rises, and does not grow afterwards. It tends to $2\om^2$ at $r_+$ and to $2\om^2(A+B)=2\om^2(1+2B)$ at $r_-$.
+
+(ii) Put $Y=\ka_+s$ and $\zeta=(r-r_-)/(r_+-r)$, so $r-r_-=\eps\zeta/(1+\zeta)$. From $dr/ds=f$,
+\[\frac{d\ln\zeta}{dY}=-2G,\qquad G=\frac{r_+^2}{r^2}\,\frac{(r-r_o)(r_c-r)}{(r_+-r_o)(r_c-r_+)}=1+O(\eps).\]
+Start at a real $Y$ and go to $Y+ib$, $|b|\le1$. Then $\arg\zeta=-2b+O(\eps)$, and since $2<\pi$, $|1+\zeta|\ge c(1+|\zeta|)$ on the way. So $r$ is analytic in $|\im Y|\le1$, stays within $C\eps$ of $r_-$, and $|f|\le C\eps^2|\zeta||1+\zeta|^{-2}\le C\eps^2e^{-c|\re Y|}$. Hence $|\mathcal V|/\ka_+^2\le CL'e^{-c|\re Y|}$ there. With $\nu=\om/\ka_+$, $u=u_+^-$ satisfies $u_{YY}+(\nu^2-\mathcal V/\ka_+^2)u=0$. On the line $\im Y=-1$ it is $e^{-\nu}e^{-i\nu\re Y}$ at the end $r_+$ and $e^{-\nu}(T_2e^{-i\nu\re Y}+e^{2\nu}R_2e^{i\nu\re Y})$ at the end $r_-$. The energy $|u_Y|^2+\nu^2|u|^2$ changes at most by the factor $\exp(\nu^{-1}\int|\mathcal V|\ka_+^{-2}|dY|)$. So $e^{4\nu}B\le\exp(CL'/\nu)$, and $B\le e^{-2\nu}$ if $2\nu^2\ge CL'$.
+
+(iii) Now $W=f'/r+m$. \emph{$\om\ge\eps$.} $\int|\mathcal V|ds=\int|W|dr\le C\eps(\eps+m)$ is at most $C\om$, so $|u_+^-|\le C$ and $|R_2|\le\frac1{2\om}\int|\mathcal V||u|ds\le C\eps(\eps+m)/\om$. \emph{$\om\ge\ka_+$.} On the line $\im Y=-1$ we have $|\mathcal V|/\ka_+^2\le C(\eps+m)e^{-c|\re Y|}$, and in the same way $e^{2\nu}|R_2|\le C(\eps+m)/\nu$. \emph{$\om\le\eps$.} Let $\chi_1=u_+^-/r$ and $g_1=F\chi_1'+i\om r_+^2\chi_1$. By \eqref{ode}
+\begin{equation}\label{g}
+g_1'=mr^2\chi_1-\om^2\frac{r^4-r_+^4}F\chi_1+\frac{i\om r_+^2}Fg_1,\qquad g_1(r_+)=0,\qquad(|\chi_1|^2)'=\frac{2\re(\cj{\chi_1}g_1)}F .
+\end{equation}
+The last term of the equation for $g_1$ only turns the phase. Between $r_+$ and the midpoint $\bar r$ of the interior $|r^4-r_+^4|/|F|\le C/\eps$. So $|g_1|\le C(m+\om^2/\eps)|r-r_+|\sup|\chi_1|$, the integral of $|g_1|/|F|$ is at most $C(m+\om^2/\eps)\sup|\chi_1|$, Gronwall's inequality bounds $\chi_1$, and $|g_1(\bar r)|\le C(m\eps+\om^2)$. In the same way for $\chi_2=u_-^-/r$ and $g_2=F\chi_2'+i\om r_-^2\chi_2$. The Wronskian of $u_-^-$ and $u_+^-$ is $2i\om R_2$; at $\bar r$ it equals
+\[F(\chi_2\chi_1'-\chi_1\chi_2')=-i\om(r_+^2-r_-^2)\chi_1\chi_2+\chi_2g_1-\chi_1g_2 .\]
+So $|R_2|\le C(\eps+\om+m\eps/\om)$.
+\end{proof}
+
+\subsection{The exterior, bounded angular momentum}
+\begin{lemma}\label{lem:tau}
+Let $l\le l_0$, $0\le m\le m_1$ and $\lambda=l(l+1)+m$. Then $\tau_l(\om)\le C\om^2/(\om^2+\lambda^2)$ for all $\om>0$, uniformly in $\eps$.
+\end{lemma}
+\begin{proof}
+As $\tau\le1$ we may assume $\lambda>0$ and $\om\le\min(\lambda/C',\om_0)$ with a large $C'$ and a small $\om_0$. Let $u=u_+^-$, $\chi=u/r$.
+
+\emph{Step 1: the turning point.} $\mathcal V$ increases on $(r_+,r_2]$ and exceeds $\om^2$ at $r_2$; let $\mathcal V=\om^2$ at $s_t$. The function $|u_s|^2+(\om^2-\mathcal V)|u|^2$ decreases from $2\om^2$. So up to $s_t$ $|u_s|\le\sqrt2\,\om$, and $|u|\le2$ where $\mathcal V\le\om^2/2$. Where $\mathcal V\ge\om^2/2$, $X+\eps\ge c\om$ by \eqref{near}, so $\partial_s\ln\mathcal V\ge c\om$ and the piece $\om^2/2\le\mathcal V\le\om^2$ has $s$-length at most $C/\om$. Hence $|u(s_t)|\le C$.
+
+\emph{Step 2: the barrier.} Let $a=|u|^2$, $b=\re(\cj uu_s)$, $e=|u_s|^2$, $G=\mathcal V-\om^2$. Then $ae-b^2=\om^2$, $a_s=2b$, $b_s=e+Ga$, $e_s=2Gb$. Between $s_t$ and $r_2$ $b$ increases, so $b\ge b(s_t)\ge-C\om$. Where $b\le0$, $e\le e(s_t)\le2\om^2$, so $a\ge\om^2/e\ge\half$; from the zero of $b$ on $a$ increases. So $|u|^2\ge\half$.
+
+\emph{Step 3: the logarithmic derivative.} Let $p=F\chi'/\chi$ and $\rho=\re p=r^2b/|u|^2-rf$. Let $r_*$ be the point where $f=N\om^2/\lambda$. For large $N$ and $C'\ge N$ it exists, is as close to $r_+$ as we like if $C'$ is large and $\om_0$ small, and lies in the barrier. There $\rho\ge-C\om-CN\om^2/\lambda\ge-C_2\om$ with $C_2$ independent of $N$. By \eqref{ode}
+\[\rho'=L+mr^2-\frac{\om^2r^4}F-\frac{\rho^2-(\im p)^2}F .\]
+For $r\ge r_*$ and $-C_2\om\le\rho\le0$ the right side is at least $c\lambda-C\lambda/N-CC_2^2\lambda/N$, which is positive for a suitable $N$. So $\rho\ge-C_2\om$ up to $r_2$.
+
+\emph{Step 4: from the cosmological horizon.} Let $\chi_c=u_c^+/r$ and $p_c=F\chi_c'/\chi_c$ at $r_2$. By the power series at $r_c$, $\chi_c(r_2)$ is analytic in $\om$ near $0$, uniformly in the parameters, and $\om\mapsto-\om$ is complex conjugation. So $\re p_c$ is even in $\om$ and equals $p_{c0}+O(\om^2)$. The static solution $\chi_{c0}$ that is regular at $r_c$ satisfies $F\chi_{c0}'=-\int_r^{r_c}(L+mr^2)\chi_{c0}\dd r$; it is positive and decreasing in $r$, so $p_{c0}\le-c\lambda$. As $\om^2\le\om_0\lambda/C'$, $\re p_c\le-c_2\lambda$ for small $\om_0$.
+
+\emph{End.} $T=2i\om/\mathcal W$ with the Wronskian $\mathcal W=F(\chi\chi_c'-\chi_c\chi')=\chi\chi_c(p_c-p)$, so $|\mathcal W|\ge|\chi\chi_c|(c_2\lambda-C_2\om)\ge c\lambda$ for large $C'$.
+\end{proof}
+
+\subsection{The exterior, large angular momentum}
+\begin{lemma}\label{lem:large}
+There are $l_0$, $c$, $\delta$, $k$ such that for $l\ge l_0$, $0\le m\le m_1$ and small $\eps$, at $r_2$:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[\textup{(i)}] if $\om\le\eps^{1/2}l$, then $|\psi|+|\psi_s|\le\om(C\eps)^{cl}$ and $\tau\le\om^2(C\eps)^{cl}$;
+\item[\textup{(ii)}] if $\om\le\delta l$, then $\tau\le\om e^{-cl}$;
+\item[\textup{(iii)}] if $\om\ge\eps^{1/2}l$, then $|\psi|+|\psi_s|\le C\eps^{-1}(l+\om)^k$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For large $l$, $\mathcal V$ has exactly one critical point in the exterior, a maximum at a distance $\ge c$ from the horizons: near them $\partial_s\ln\mathcal V$ has a sign, and elsewhere $\mathcal V/L$ is $C^2$-close to $f/r^2$, whose derivative $-2r^{-5}(r^2-3Mr+2Q^2)$ has one zero there, a simple one. Let $s_t<s_t'$ be the turning points, $G=\mathcal V-\om^2$.
+
+(i) Let $u=u_+^-$. At $s_t$ we have $cl^2X(X+\eps)\le\om^2\le\eps l^2$, so $X\le C\eps^{1/2}$. As in Step 1 above, now with $X+\eps\ge c\om/l$ where $\mathcal V\ge\om^2/2$, we get $|u(s_t)|\le Cl$ and $b(s_t)\ge-Cl\om$. If $b\le0$ at a barrier point $s$, then, since $e+Ga\ge2\sqrt{Gae}\ge2\om\sqrt G$, $2\om\int_{s_t}^s\sqrt G\,ds\le-b(s_t)\le Cl\om$. When $X\ge\eps$ doubles inside the region $\mathcal V\ge2\om^2$, $\int\sqrt G\,ds$ grows by at least $cl\int dX/\sqrt{X(X+\eps)}\ge cl$. So after a bounded number of doublings $b>0$. From there to $r_2$ at least $\half\log_2(1/\eps)-C$ doublings remain. $h=|u|$ satisfies $h_{ss}=Gh+\om^2h^{-3}\ge Gh$ and increases, so each of them multiplies $h$ at least by $\cosh(cl)\ge e^{cl/2}$, and at $r_2$ $h_s\ge(C\eps)^{-cl}$. For $u_c^+$ the same argument from the other side applies: near $r_c$ $|\partial_s\ln\mathcal V|\ge\ka_c$ where $\mathcal V\le\om^2$, so $|u_c^+|\le2+2\om/\ka_c$ at $s_t'$, and $|u_c^+|$ decreases in $s$ at $r_2$ because $\int_{r_2}\sqrt G\,ds\ge cl$ exceeds the loss $C(1+\eps^{1/2}l)$. The real parts of the logarithmic derivatives of $u_+^-$ and $u_c^+$ at $r_2$ have opposite signs. So their Wronskian is at least $|u_c^+|h_s$, and $|\psi|=|T||u_c^+|\le2\om/h_s$, $\tau\le8\om^2/h_s^2$. The same holds on an $s$-interval of length one around $r_2$, and $|\psi_{ss}|\le CL'|\psi|$ bounds $\psi_s$.
+
+(ii), (iii) $h=|\psi|$ satisfies $h_{ss}=Gh+\om^2\tau^2h^{-3}$, so it is convex in the barrier. Up to $s_t$, $|\psi_s|^2+(\om^2-\mathcal V)|\psi|^2$ decreases from $2\om^2(1+|R|^2)$, so $|\psi_s|\le2\om$ there. At $s_t'$ $|\psi_s|=|T||\partial_su_c^+|\le\sqrt2\,\om$. So $|h_s|\le2\om$ in the barrier. For (ii) take a fixed interval in the middle of the exterior on which $G\ge cl^2$ for $\om\le\delta l$. There $\int h\le C\om/l^2$, so $h\le C\om/l^2$ at points near both ends, and by comparison with solutions of $h_{ss}=cl^2h$, $h\le C\om e^{-cl}$ in the middle. As before $|\psi_s|\le Cl^2\om e^{-cl}$, and $\om\tau=\im(\cj\psi\psi_s)$. For (iii): where $\mathcal V\ge\om^2/2$ and $r\le r_2$, $X\ge c\eps^{1/2}$, so this piece has $s$-length at most $C\eps^{-1/2}$, and $|\psi|\le3$ before it. On it $|\psi_s|$ or $|h_s|$ is at most $2\om$. So $|\psi(r_2)|\le C\eps^{-1}(1+\om)$, also on a unit interval, and the equation bounds $\psi_s$.
+\end{proof}
+
+\subsection{The term with \texorpdfstring{$J_l$}{J}}
+Take $\eps\le R_0/2$ and let $r_1=r_+-R_0>0$. The path of the continuation is the upper or lower half circle $|r-r_+|=R_0$ from $r_2$ to $r_1$. On it $1/F$ is bounded, so by \eqref{ode} $|\chi|+|F\chi'|/(l+1+\om)$ grows at most by the factor $e^{C(l+1+\om)}$, and
+\begin{equation}\label{JB}
+|J^{\UU}|+|J^{\DD}|\le C\,\frac{l+1+\om}\om\,e^{C(l+1+\om)}\bigl(|\psi|^2+|\psi_s|^2\bigr)(r_2).
+\end{equation}
+
+\emph{$l\ge l_0$, $\om\le\eps^{1/2}l$.} As $\sinh x\sinh y\ge xy\ge c\om^2/\eps^2$, Lemma~\ref{lem:large}(i) gives $\om|J_l|\le\eps^2(C\eps)^{cl}$. Integrated over this range and summed over $l\ge l_0$ this is $O(\eps^3)$, if $l_0$ is large enough.
+
+\emph{$l\ge l_0$, $\om\ge\eps^{1/2}l$.} Now $\sinh x\sinh y\ge ce^{c\om/\eps}$ and $l\le\om\eps^{-1/2}$. By Lemma~\ref{lem:large}(iii) $\om|J_l|$ is at most a polynomial in $l,\om,1/\eps$ times $\exp(C\om\eps^{-1/2}-c\om/\eps)$. The sum is $O(\exp(-c\eps^{-1/2}))$.
+
+\emph{$l<l_0$.} Since $\psi=Tu_c^+$, $\om J_l=\tau_l\,(j^{\UU}-j^{\DD})/(4\sinh x\sinh y)$, where $j$ is the number $\im(\cj\chi F\chi')(r_1)$ for the continuation of $\chi_c=u_c^+/r$, and $|j|\le Ce^{C\om}$. We claim $\tau_l|j^{\UU}-j^{\DD}|\le C\om^2e^{C\om}$. For $l\ge1$, and for $l=0$ and $m\ge c$, this is Lemma~\ref{lem:tau}. For $\om\ge c$ it is trivial. Let $l=0$ and let $\om$, $m$ be small. On the path $\chi_c$ and $F\chi_c'$ are analytic in $(\om,m)$ near $(0,0)$, where $\chi_c$ is the constant $1/r_c$, and by \eqref{ode} and $F\chi_c'\to i\om r_c^2\chi_c$ at $r_c$
+\[r_cF\chi_c'=i\om r_c^2+\tfrac13m(r^3-r_c^3)+O\bigl((\om+m)^2\bigr).\]
+$r_1$ is real. So $j=\om+O((\om+m)^2)$ on \emph{both} paths, $|j^{\UU}-j^{\DD}|\le C(\om+m)^2$, and Lemma~\ref{lem:tau} with $\lambda=m$ gives the claim. Finally $\int_0^\infty\om^2e^{C\om}/(\sinh x\sinh y)\dd\om=O(\eps^3)$.
+
+\subsection{The other two terms}
+\emph{The term with $N_--N_+$.} By \cite[Lemma~9(i)]{QCH} $\ka_->\ka_+$, and $\ka_--\ka_+=O(\eps^2)$. For $l<l_0$, $\int\om\tau_l(N_--N_+)\dd\om\le\int\om(N_--N_+)\dd\om=(\ka_-^2-\ka_+^2)/24=O(\eps^3)$. For $l\ge l_0$ use $\om N_-\le\ka_-/2\pi$ and Lemma~\ref{lem:large}(i) for $\om\le\eps^{1/2}l$, and $N_-\le Ce^{-c\om/\eps}$ beyond.
+
+\emph{The term with $B_l$.} We have $\om\coth(\pi\om/\ka_c)\le C(1+\om)$. For $l\ge l_0$ and $\om\le\eps^{1/2}l$, $\tau B\le CL'\eps^2(C\eps)^{cl}$ by Lemmas~\ref{lem:int}(i) and \ref{lem:large}(i); for $\om\ge\eps^{1/2}l$, $B\le e^{-2\om/\ka_+}$ by Lemma~\ref{lem:int}(ii). The sum is $O(\eps^3)$. For $l<l_0$ we claim
+\begin{equation}\label{tauB}
+\tau_lB_l\le C\eps^2\quad(\om\le C_3\ka_+),\qquad\tau_lB_l\le C\eps^2e^{-\om/\ka_+}\quad(\om\ge C_3\ka_+),
+\end{equation}
+so that $\int(1+\om)\tau_lB_l\dd\om=O(\eps^3)$. For $l\ge1$ this follows from Lemma~\ref{lem:tau}, $\tau\le C\om^2$, and Lemma~\ref{lem:int}(i), (ii). Let $l=0$, so $\tau\le C\om^2/(\om^2+m^2)$. If $\om\le\eps$, then $\tau B\le C(\eps^2+\om^2)+Cm^2\eps^2/(\om^2+m^2)\le C\eps^2$. If $\om\ge\eps$, then $(\eps+m)^2\le2(\om^2+m^2)$, and Lemma~\ref{lem:int}(iii) gives $\tau B\le C\eps^2$, for $\om\ge\ka_+$ with the additional factor $e^{-4\om/\ka_+}$. This proves Theorem~\ref{thm:balance}.\qed
+
+\begin{remark}
+The cancellation behind Theorem~\ref{thm:balance} is this. For frequencies of the size of $\ka_\pm$ the reflection coefficient $R_2$ is \emph{not} small in general: the interior is close to a piece of $AdS_2\times S^2$, and there $|R_2|^2=\sin^2(\pi\nu)/\sinh^2(\pi\om/\ka)$ with $\nu(\nu+1)=(L\ell^2/r_0^2)+m\ell^2$. The four terms of \eqref{n} are then of order one, but they cancel, because the vacuum of $AdS_2$ is regular at both horizons. In \eqref{id} this cancellation has been carried out: every term contains the small factor $\tau_l$.
+\end{remark}
+
+\section{The limit, and the massless field}\label{sec:limit}
+\begin{proof}[Proof of Corollary~\ref{cor:limit}]
+Let a sequence of holes tend to the extremal hole with the radii $r_0<r_c$ and let $m_j\to m$ in $[0,m_1]$. For fixed $l$ and $\om$ $\tau_l\to\tau_l^{\mathrm{ext}}$: since $\int|\mathcal V|ds=\int|W|dr$, the integral of $|\mathcal V|$ near the horizons is small uniformly in $\eps$, so the Volterra series of $u_+^-$ and $u_c^+$ converge uniformly up to constant phases. For $l\ge l_0$ and $\om\le\delta l$, $\om\tau_lN_c\le C\om e^{-cl}$ by Lemma~\ref{lem:large}(ii); for $\om\ge\delta l$, and for $l<l_0$, $\om\tau_lN_c\le\om N_c$, which decays exponentially. So the sum for $\Pabs$ converges to $4\pi r_0^2\Kext$ by dominated convergence, and $\Pem\to0$ by the bounds of the previous section and $\int\om N_+\dd\om=\ka_+^2/24$. With Theorem~\ref{thm:balance} $K\to\Kext(m)$. As this holds for all sequences $m_j\to m$, the limit is uniform on $[0,m_1]$. $\Kext>0$ because $1/T$ is finite. For the surface gravity: at fixed $M$ and $\La$, $F=r^2-2Mr+Q^2-\La r^4/3$ is $(1-2\La r_0^2)(r-r_0)^2(1+O(r-r_0))-(\Qe^2-Q^2)$, where $M=r_0-\frac23\La r_0^3$, and $0<\La M^2<2/9$ means $0<\La r_0^2<\half$. So
+\begin{equation}\label{kappa}
+\ka_-^2=\frac{(1-2\La r_0^2)(\Qe^2-Q^2)}{r_0^4}\,(1+o(1)),
+\end{equation}
+which gives \eqref{strength}.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:massless}]
+Let $m=0$. For $l\ge1$ $\int\om\tau_lN_+\dd\om=O(\eps^4)$ by Lemma~\ref{lem:tau}, and the sum over $l\ge l_0$ is small as before. For $l=0$ we show, uniformly in $\eps$,
+\begin{equation}\label{tau0}
+\tau_0(\om)=\frac{4r_+^2r_c^2}{(r_+^2+r_c^2)^2}\bigl(1+O(\om\ln(1/\om))\bigr)\qquad(\om\to0);
+\end{equation}
+then $2\int\om\tau_0N_+\dd\om=\tau_0(0)\ka_+^2/12+O(\eps^3\ln(1/\eps))$, and the corollary follows from Theorem~\ref{thm:balance}. Use $\chi=u_+^-/r$ and $g=F\chi'+i\om r_+^2\chi$ as in \eqref{g} with $m=0$, now for $r>r_+$, where $|r^4-r_+^4|/F\le C/(X+\eps)$. \emph{If $\om\le\eps$}, then $|g|\le C\om^2\ln(1+X/\eps)\sup|\chi|$ and $\int|g|/F\dd r\le C\om^2/\eps\cdot\sup|\chi|\le C\om\sup|\chi|$. \emph{If $\om\ge\eps$}, then $\int|\mathcal V|ds\le C\om^2$ for $X\le\om$, so $u=e^{-i\om s}(1+O(\om))$, $u_s=-i\om u+O(\om^2)$, and $g=O(\om^2)$ at $X=\om$; from there on $|g|\le C\om^2(1+\ln(X/\om))$ and $\int|g|/F\dd r\le C\om$. In both cases $|\chi|=r_+^{-1}(1+O(\om))$ and $F\chi'=-i\om r_+^2\chi+O(\om^2\ln(1/\om))$ at $r_2$. From the other side $|\chi_c|=r_c^{-1}(1+O(\om))$ and $F\chi_c'=i\om r_c^2\chi_c+O(\om^2)$. So the Wronskian is $i\om(r_+^2+r_c^2)\chi\chi_c(1+O(\om\ln(1/\om)))$, and $\tau_0=4\om^2/|\mathcal W|^2$.
+\end{proof}
+
+\section{A source of size \texorpdfstring{$V^{-2}$}{1/V²}}\label{sec:source}
+\begin{lemma}\label{lem:source}
+Let $p$ be a point of the hypersurface $V=0$ in coordinates $(U,V,\theta_1,\theta_2)$, and let $S_{ab}$ be a tensor on $V<0$ with $S_{VV}\ge cV^{-2}$ near $p$, $c>0$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[\textup{(i)}] There are no continuous Lorentzian metric $g$ with Christoffel symbols in $L^2_{\mathrm{loc}}$ and no $2$-form $\mathcal F$ in $L^2_{\mathrm{loc}}$ near $p$ with $G_{ab}[g]+\La g_{ab}=8\pi(T_{ab}[g,\mathcal F]+S_{ab})$ in $V<0$.
+\item[\textup{(ii)}] There are no $h_{ab}$, $a_b$ in $H^1_{\mathrm{loc}}$ near $p$ that solve in $V<0$ the Einstein--Maxwell equations linearised at the smooth solution \eqref{metric}, with the source $8\pi S_{ab}$.
+\end{enumerate}
+Here $T_{ab}[g,\mathcal F]$ is the stress tensor of the electromagnetic field, and the equations hold in the sense of distributions.
+\end{lemma}
+\begin{proof}
+Let $\eta\ge0$ be a bump function of $U,\theta_1,\theta_2$, $k\ge0$ a bump function on $[1,2]$, and $\varphi_D=\eta\,k(-V/D)$. The support $\Sigma_D$ lies in $-2D\le V\le-D$, and $\|\partial\varphi_D\|_{L^2}\le CD^{-1/2}$. The source gives $\int S_{VV}\varphi_D\ge c'D^{-1}$.
+
+(i) The Ricci tensor is $\partial\Gamma-\partial\Gamma+\Gamma\Gamma-\Gamma\Gamma$. If $q$ is a continuous function with gradient in $L^2_{\mathrm{loc}}$, then $|\langle R_{ab},q\varphi_D\rangle|\le C\|\Gamma\|_{L^2(\Sigma_D)}\bigl(D^{-1/2}+\|\partial q\|_{L^2(\Sigma_D)}+\|\Gamma\|_{L^2(\Sigma_D)}\bigr)=o(D^{-1/2})$, because the norms over $\Sigma_D$ tend to zero. The $VV$ component of $G$ is $R_{VV}-\half g^{ab}R_{ab}g_{VV}$, and $q=1$, $q=g^{ab}g_{VV}$ are allowed, as $\partial g$ is a sum of products of $g$ and $\Gamma$. The term $\La g_{VV}$ gives $O(D)$, and $T_{VV}[g,\mathcal F]$ gives at most $C\|\mathcal F\|_{L^2(\Sigma_D)}^2=o(1)$. This contradicts the lower bound $c'D^{-1}$.
+
+(ii) The linearised equations have the form $\partial(q_1\partial h)+q_2\partial h+q_3h+q_4\partial a=8\pi S$ with smooth $q_j$. Tested with $\varphi_D$, the left side is at most $C(\|h\|_{H^1(\Sigma_D)}+\|a\|_{H^1(\Sigma_D)})D^{-1/2}=o(D^{-1/2})$.
+\end{proof}
+By Theorem~\ref{thm:pair}(b), $S_{ab}=\ev{T_{ab}}$ satisfies the hypothesis at every point of the Cauchy horizon, for every Hadamard state, if $Q_1<|Q|<\Qe$. The $L^2$ norm of Christoffel symbols and its relation to weak solutions are discussed in \cite{Chr}, for quantum singularities at Cauchy horizons in \cite{SM}. Self-published material on the coupled semiclassical equations with a term $C/V^2$ is in \cite{PC}; we read only its description.
+
+\section{The order of the limits}\label{sec:order}
+This section contains estimates, not theorems. We write $\hbar$ and $G$ explicitly. At fixed charge the mass of the hole grows by the net power, $dM/dv=4\pi r_0^2\hbar\Kext$ to leading order. Near extremality $\ka_-^2=2(1-2\La r_0^2)G\,\Delta M/r_0^3$, where $\Delta M$ is the mass above the extremal mass for the given charge; this is \eqref{kappa} in other variables. So $\ka_-$ changes by a factor of order one after the time
+\begin{equation}\label{heat}
+t_{\mathrm{heat}}=\frac{\ka_-^2\,r_0}{8\pi\hbar G\,(1-2\La r_0^2)\,\Kext} .
+\end{equation}
+The approach $\ev{T_{vv}}\to K$ and the decay of classical waves take a time of order $1/\ka_-$. A fixed background is reasonable during such times only if $t_{\mathrm{heat}}\gg1/\ka_-$, that is, $\ka_-^3r_0\gg8\pi\hbar G(1-2\La r_0^2)\Kext$. For a given hole this is a condition on $\hbar$; for given $\hbar$ it excludes a small neighbourhood of $\Qe$. Easson \cite{Ea2} derives the same tendency, away from the cold branch, in the two-dimensional model.
+
+The constant flux also changes the radius at the inner horizon. From $\partial_V^2r\approx-4\pi Gr\,\ev{T_{VV}}$ one gets a relative change $4\pi\hbar GC\ln(1/|V|)=4\pi\hbar GKv/\ka_-$. It is of order one after the time $\ka_-/(4\pi\hbar G\Kext)$, which is longer than $t_{\mathrm{heat}}$ by the large factor $2(1-2\La r_0^2)/(\ka_-r_0)$. So long before the singular source changes the radius at the inner horizon by order one, the hole is no longer close to extremality. The curvature $8\pi\hbar GC\sigma^{-2}$ that belongs to the source along a free fall, $\sigma$ being the proper time left, is large much earlier, after a time of order $\ka_-^{-1}\ln(1/\hbar)$. The statements of this paper describe the first-order source on a given nearly extremal hole. They do not describe the late history of a real one.
+
+\section{Numbers}\label{sec:num}
+The program \texttt{checks.py} evaluates $K$ by two methods: from \eqref{n} with a Runge--Kutta method in $s$ that starts next to the horizons, and from \eqref{id} with power series in $r$, also along the half circles in the complex plane. All numbers are floating-point numbers without error bounds. No theorem uses them. As a control the program reproduces the values $-1.832\cdot10^{-5}$ and $-2.512\cdot10^{-6}$ ($M=1$, $\La=0.14$, $|Q|=M$, $m=0$ and $m=\frac23\La$) of \cite[Table~1]{QCH}, which agree with the figures of \cite{HKZ}. A wrong sign of the interference term in \eqref{n} is detected, and so is the use of $\Pabs$ in place of $P$ for $m=0$.
+
+\begin{table}[ht]\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lllllll@{}}\toprule
+$1-Q^2/\Qe^2$ & $\eps/r_0$ & $K$ & $P/(4\pi r_-^2)$ & $\Pabs/(4\pi r_-^2)$ & $D/\eps^3$ & $\gamma/\ka_-$\\\midrule
+\multicolumn{7}{@{}l}{$m=0$, \quad $\Kext=1.3442\cdot10^{-6}$}\\
+$10^{-2}$ & $0.21498$ & $3.8689\cdot10^{-7}$ & $1.15429\cdot10^{-6}$ & $1.78581\cdot10^{-6}$ & $-9.0\cdot10^{-3}$ & $0.832$\\
+$10^{-3}$ & $0.06795$ & $1.37480\cdot10^{-6}$ & $1.39112\cdot10^{-6}$ & $1.45222\cdot10^{-6}$ & $-7.1\cdot10^{-3}$ & $0.920$\\
+$10^{-4}$ & $0.02149$ & $1.36824\cdot10^{-6}$ & $1.36870\cdot10^{-6}$ & $1.37479\cdot10^{-6}$ & $-6.6\cdot10^{-3}$ & $0.973$\\\midrule
+\multicolumn{7}{@{}l}{$m=\frac23\La$, \quad $\Kext=8.1774\cdot10^{-8}$}\\
+$10^{-2}$ & $0.21498$ & $6.355\cdot10^{-8}$ & $9.58463\cdot10^{-8}$ & $1.06412\cdot10^{-7}$ & $-3.8\cdot10^{-4}$ & $0.903$\\
+$10^{-3}$ & $0.06795$ & $8.7980\cdot10^{-8}$ & $8.78925\cdot10^{-8}$ & $8.79721\cdot10^{-8}$ & $+3.8\cdot10^{-5}$ & $1.020$\\
+$10^{-4}$ & $0.02149$ & $8.35952\cdot10^{-8}$ & $8.35924\cdot10^{-8}$ & $8.35930\cdot10^{-8}$ & $+4.1\cdot10^{-5}$ & $1.069$\\\bottomrule
+\end{tabular}
+\caption{$M=1$, $\La=0.10$, so $r_0=1.08520$, $\Qe=1.01930$; sums over $l\le2$. $D=16\pi^2r_-^2(K-P/4\pi r_-^2)$; by Theorem~\ref{thm:balance} $D/\eps^3$ is bounded. For $m=0$ the same quotient with $\Pabs$ is $-0.016$, $-0.034$, $-0.094$: it grows like $1/\eps$, as Corollary~\ref{cor:massless} says. $\gamma$ is the decay rate of the slowest purely damped mode with $l=0$ of the classical field on the same hole; $\gamma/\ka_-$ tends to $\lambda_0(m)$, which is $1$ and $1.0939$.}\label{tab}
+\end{table}
+$\Kext$ was computed from the exactly extremal hole, with $l\le1$. The values of $(r_-/r_0)^2K$ at the two charges closest to $\Qe$, extrapolated in $\eps^2$, give $1.3452\cdot10^{-6}$ and $8.1776\cdot10^{-8}$. The last two rows of the table show the pair of Theorem~\ref{thm:pair} in numbers: on the same hole the slowest purely damped mode with $l=0$ decays faster than $e^{-\ka_-t}$, and $K>0$. Other modes were not computed. For the mass term $m=\frac23\La$ the tensor is the minimal one, see Section~\ref{sec:not}. For the hole with $1-Q^2/\Qe^2=10^{-2}$, that is $|Q|/M=1.014$, $K$ is still far from its limit.
+
+\section{Search for earlier work}\label{sec:search}
+On 30 December 2026 we looked at: the titles of the $120$ most recent of the $177$ records that INSPIRE lists as citing one of \cite{HWZ,HKZ,HK,AZ}, and again the $46$ most recent of the $168$ records citing \cite{HWZ}; the $4$ records citing \cite{Ea1}; the titles by the authors of \cite{HWZ,HKZ,HK,ZO,RM} since March 2026; the titles of the arXiv listings gr-qc and hep-th from 23 to 30 December 2026; general queries with the words Cauchy horizon to zbMATH ($18$ records), DataCite ($11$ records) and Zenodo ($5$ records); and the $22$ issues of the public repository Physics Commons that contain these words, with a control query. We read the relevant parts of \cite{HWZ,HKZ,HK,Ea1,Ea2,RM,SM}, not all of these papers in full. We have not found the equality $K\to\Kext$, the balance \eqref{balance}, or the combination in Theorem~\ref{thm:pair} there. The leading-order agreement of the fluxes at the two horizons is known for $\La=0$ \cite{ZO}. Not searched on this day: HAL, Google Scholar, doctoral theses, and pull requests on GitHub. We make no claim of priority. If you know earlier work, please open an issue in the repository and it will be credited.
+
+\section*{Use of AI tools}
+Artificial intelligence was used for assistance in all parts of this work: in finding and writing the proofs, in the program, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{AZ} M.~Alberti, J.~Zahn, Quantum effects in near-extremal charged black hole spacetimes, Phys.\ Rev.\ D 111 (2025) 104061, arXiv:2501.05549.
+\bibitem{QCH} A.~Canli, The quantum energy flux at the Cauchy horizon of a Reissner--Nordstr\"om--de Sitter black hole: sign near extremality and non-vanishing for almost all parameters, preprint, version 1.1, 2026, \url{https://github.com/arhancanli/quantavane-quantum-cauchy-horizon}.
+\bibitem{NEC} A.~Canli, The slowly decaying quasinormal modes of near-extremal Reissner--Nordstr\"om--de Sitter black holes, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-near-extremal-censorship}.
+\bibitem{NEG} A.~Canli, Slowly decaying gravitational and electromagnetic modes of near-extremal Reissner--Nordstr\"om--de Sitter black holes, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-near-extremal-gravitational-modes}.
+\bibitem{CCDHJ} V.~Cardoso, J.~L.~Costa, K.~Destounis, P.~Hintz, A.~Jansen, Quasinormal modes and strong cosmic censorship, Phys.\ Rev.\ Lett.\ 120 (2018) 031103, arXiv:1711.10502.
+\bibitem{CPT} M.~Casals, L.~Pisani, P.~Taylor, Massive quantum divergence on the Cauchy horizon of a black hole, arXiv:2609.10755.
+\bibitem{Chr} D.~Christodoulou, The formation of black holes in general relativity, European Mathematical Society, Z\"urich, 2009, arXiv:0805.3880.
+\bibitem{DA} I.~D'Ambrosio, Strong cosmic censorship fails for smooth Einstein--Maxwell data with a positive cosmological constant, preprint, version 1, Zenodo, 26 December 2026, doi:10.5281/zenodo.25663791.
+\bibitem{DRS} O.~J.~C.~Dias, H.~S.~Reall, J.~E.~Santos, Strong cosmic censorship: taking the rough with the smooth, JHEP 10 (2018) 001, arXiv:1808.02895.
+\bibitem{Ea1} D.~A.~Easson, Cauchy-horizon flux coefficients in the reduced Polyakov model, Class.\ Quantum Grav.\ 43 (2026) 215025, arXiv:2511.05656 (we used version 4, October 2026).
+\bibitem{Ea2} D.~A.~Easson, The fate of Reissner--Nordstr\"om--de Sitter black holes: nonequilibrium discharge and evaporation, JHEP 07 (2026) 212, arXiv:2605.20349.
+\bibitem{Hi25} P.~Hintz, Quasinormal modes of near-extremal Reissner--Nordstr\"om--de Sitter spacetimes, arXiv:2504.01734 (2025).
+\bibitem{HK} P.~Hintz, C.~K.~M.~Klein, Universality of the quantum energy flux at the inner horizon of asymptotically de Sitter black holes, Class.\ Quantum Grav.\ 41 (2024) 075006, arXiv:2310.19655.
+\bibitem{HV} P.~Hintz, A.~Vasy, Analysis of linear waves near the Cauchy horizon of cosmological black holes, J.\ Math.\ Phys.\ 58 (2017) 081509, arXiv:1512.08004.
+\bibitem{HKZ} S.~Hollands, C.~Klein, J.~Zahn, Quantum stress tensor at the Cauchy horizon of the Reissner--Nordstr\"om--de Sitter spacetime, Phys.\ Rev.\ D 102 (2020) 085004, arXiv:2006.10991.
+\bibitem{HWZ} S.~Hollands, R.~M.~Wald, J.~Zahn, Quantum instability of the Cauchy horizon in Reissner--Nordstr\"om--deSitter spacetime, Class.\ Quantum Grav.\ 37 (2020) 115009, arXiv:1912.06047.
+\bibitem{KDS} A.~Canli, The quantum stress tensor at the inner horizon of Kerr--de Sitter black holes: the leading coefficient as a convergent sum, and where it does not vanish, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-kerr-de-sitter-inner-horizon}.
+\bibitem{KSCH} C.~Klein, M.~Soltani, M.~Casals, S.~Hollands, Infinite quantum twisting at the Cauchy horizon of rotating black holes, Phys.\ Rev.\ Lett.\ 132 (2024) 121501, arXiv:2402.14171.
+\bibitem{MH} T.~McMaken, A.~J.~S.~Hamilton, Hawking radiation inside a charged black hole, Phys.\ Rev.\ D 107 (2023) 085010, arXiv:2301.12319.
+\bibitem{PC} Physics Commons, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/12948}, 29 December 2026 (self-published, described there as a partial result).
+\bibitem{RM} D.~Ravuri, T.~McMaken, Hawking radiation inside a charged, cosmological black hole, Phys.\ Rev.\ D 111 (2025) 044005, arXiv:2408.13955.
+\bibitem{SM} A.~Shahbazi-Moghaddam, The structure of quantum singularities on a Cauchy horizon, JHEP 07 (2025) 218, arXiv:2411.11948.
+\bibitem{ZCOO} N.~Zilberman, M.~Casals, A.~Ori, A.~C.~Ottewill, Quantum fluxes at the inner horizon of a spinning black hole, Phys.\ Rev.\ Lett.\ 129 (2022) 261102, arXiv:2203.08502.
+\bibitem{ZLO} N.~Zilberman, A.~Levi, A.~Ori, Quantum fluxes at the inner horizon of a spherical charged black hole, Phys.\ Rev.\ Lett.\ 124 (2020) 171302, arXiv:1906.11303.
+\bibitem{ZO} N.~Zilberman, A.~Ori, Quantum fluxes at the inner horizon of a near-extremal spherical charged black hole, Phys.\ Rev.\ D 104 (2021) 024066, arXiv:2105.06521.
+\end{thebibliography}
+\end{document}
